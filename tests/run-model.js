@@ -1,0 +1,20 @@
+// Node smoke test: node tests/run-model.js <path-to-workbook>
+const fs = require('fs');
+const R = require('../js/xlsx-reader.js'), E = require('../js/extract.js'), M = require('../js/model.js');
+const d = E.extract(R.read(fs.readFileSync(process.argv[2])));
+const h = M.historical(d);
+const mkt = { ...M.MARKET_DEFAULTS };
+const w = M.wacc(d, h, mkt, M.COMPS_DEFAULT);
+const a = M.defaultAssumptions(d, h, w);
+const f = M.forecast(d, h, a, w);
+const hc = M.historicalCashFlow(d, h, w);
+const wc = M.workingCapital(d, { useAverage: false }, w);
+const r = (x) => Math.round(x);
+console.log('hist cy', JSON.stringify(h.cy, null, 0), 'kd', h.kdImplied.toFixed(2));
+console.log('wacc', { betaU: w.betaU.toFixed(3), betaL: w.betaL.toFixed(3), wd: w.wd.toFixed(3), ke: w.ke.toFixed(2), kd: w.kdPre.toFixed(2), wacc: w.wacc.toFixed(2), noSize: w.waccNoSize.toFixed(2), site: w.siteBook });
+console.log('assump', a);
+f.years.forEach((y, i) => console.log('Y' + (i + 1), { cars: r(y.cars), rev: r(y.revenue), fourWall: r(y.fourWall), ebitda: r(y.ebitda), da: r(y.da), int: r(y.interest), ni: r(y.netIncome), TA: r(y.totalAssets), efnYr: r(y.efnYear), efnCum: r(y.efnCum), cfo: r(y.cfo), cashChk: y.cashCheck.toFixed(4), fcf: r(y.fcf), balChk: r(y.totalAssets - y.totalLiab - y.totalEquity) }));
+console.log('histCF', Object.fromEntries(Object.entries(hc).map(([k, v]) => [k, typeof v === 'number' ? r(v) : v])));
+console.log('wc', { cy: wc.cy, bench: wc.bench, gaps: wc.gaps, total: r(wc.totalCash), annual: r(wc.totalAnnual) });
+console.log('ytm', M.ytm({ price: 95, coupon: 8, years: 5 }).toFixed(3));
+console.log('warnings', d.warnings);

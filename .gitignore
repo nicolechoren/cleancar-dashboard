@@ -1,0 +1,7 @@
+# Never commit client workbooks
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+node_modules/
+.DS_Store
