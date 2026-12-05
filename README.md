@@ -1,6 +1,6 @@
-# CleanCar Site Financial Dashboard
+# Site Financial Dashboard
 
-A Progressive Web App that turns a CleanCar site workbook (`.xlsx`) into a financial statement analysis dashboard. It covers:
+A Progressive Web App that turns a car wash site workbook (`.xlsx`) into a financial statement analysis dashboard. It covers:
 
 - **Cost of capital.** CAPM with a pure-play beta (Hamada unlever and relever), cost of debt from interest ÷ average debt or a yield-to-maturity calculator, capital-structure weights, and WACC.
 - **Forecast.** An integrated three-year income statement and balance sheet (percent-of-sales) with an **EFN plug**, a cash flow statement derived from them, and free cash flow.
@@ -12,8 +12,9 @@ A Progressive Web App that turns a CleanCar site workbook (`.xlsx`) into a finan
 - The workbook is read with `FileReader` into the browser's memory, unzipped with [fflate](https://github.com/101arrowz/fflate), and parsed by `js/xlsx-reader.js`. No server, no upload, no AI service.
 - `index.html` sets a Content-Security-Policy with `connect-src 'none'`. The browser refuses any `fetch`, XHR, WebSocket or beacon from the page, so even a bug or a compromised library could not send data. (Tested: a `fetch` to an outside site is blocked and the browser logs a CSP violation.)
 - Every library is vendored in `lib/`. The page loads nothing from a CDN.
+- Workbooks are uploaded by the user at run time only. Never commit one: `.gitignore` blocks spreadsheet files.
 - Nothing is saved to `localStorage`, IndexedDB or the service worker cache. Reload the tab and the data is gone.
-- **No client data is in this repository.** `.gitignore` blocks `*.xlsx`. The only built-in figures are public market data (Treasury yield, equity risk premium, comparable-company betas, and Mister Car Wash's 10-K).
+- **No client data or client-identifying details are in this repository.** `.gitignore` blocks `*.xlsx`. The only built-in figures are public market data (Treasury yield, equity risk premium, comparable-company betas, and Mister Car Wash's 10-K).
 
 ## Works with next year's file
 
@@ -37,7 +38,7 @@ node tests/run-model.js path/to/Site_Financials.xlsx
 
 ## Deploy (GitHub Pages)
 
-Settings → Pages → Build and deployment → **Deploy from a branch** → `main` / `/ (root)` → Save. The app goes live at `https://<user>.github.io/cleancar-dashboard/`. All paths are relative, so it works under the repo sub-path. When a visitor installs it (the install icon in the address bar, or "Install app"), it runs offline through `sw.js`.
+Settings → Pages → Build and deployment → **Deploy from a branch** → `main` / `/ (root)` → Save. The app goes live at `https://<user>.github.io/<repo>/`. All paths are relative, so it works under the repo sub-path. When a visitor installs it (the install icon in the address bar, or "Install app"), it runs offline through `sw.js`.
 
 ## Files
 
@@ -59,9 +60,9 @@ Settings → Pages → Build and deployment → **Deploy from a branch** → `ma
 | Risk-free rate | 4.96% | 10-yr Treasury used in Damodaran's implied ERP update, Dec 1, 2026 |
 | Market risk premium | 4.62% | Damodaran implied ERP (trailing 12-month, adjusted payout), Dec 1, 2026 |
 | Size / illiquidity premium | 3.0% | Analyst judgment for a single-site private operator (set to 0 for plain CAPM) |
-| Tax rate (WACC) | 25% | 21% federal + Idaho 5.3% net of federal benefit; CleanCar LLCs are pass-through |
+| Tax rate (WACC) | 25% | Notional blended federal + state rate |
 | Comparables | MCW β 1.29, D/E 0.35 · DRVN β 0.91, D/E 1.20 · VVV β 0.94, D/E 0.65 · MNRO β 1.08, D/E 1.08 | Fox Business quote pages, Nov 24 – Dec 4, 2026; MCW last published beta (M1 Finance) and $3.1B take-private EV (Leonard Green, closed May 19, 2026) |
 | Working-capital benchmark | MCW FY2025: DSO 0.2, DIO 6.5, DPO 33.0 days | Mister Car Wash FY2025 10-K balance sheet and income statement |
 | Valuation multiple for capital-structure check | 10x EBITDA | Car Wash Advisory, *2024 Carwash M&A Report* |
 
-Unaudited management information for classroom analysis (Utah Tech University).
+Unaudited management information for classroom analysis.

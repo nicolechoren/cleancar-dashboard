@@ -1,4 +1,4 @@
-/* CleanCar Site Dashboard – UI. All processing happens in this browser tab. */
+/* Site Financial Dashboard – UI. All processing happens in this browser tab. */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -197,7 +197,7 @@
               <li>Comparable betas and debt/EV: Fox Business quote pages (DRVN 11/27/2026, VVV 12/4/2026, MNRO 11/24/2026). Mister Car Wash: last published beta (M1 Finance) and the $3.1B take-private EV from Leonard Green & Partners (completed 5/19/2026).</li>
               <li>Comp set: Raymond James <em>Car Wash Insight</em>, December 2025, Auto Services Index (Driven Brands, Valvoline, Monro, Boyd).</li>
               <li>Size premium: analyst judgment for a single-site private operator. Set it to 0 to see the textbook CAPM result.</li>
-              <li>Tax: CleanCar entities are pass-through LLCs with no entity-level income tax. WACC uses a notional 25% (21% federal + Idaho 5.3% net of the federal benefit) so the result compares with taxed peers.</li>
+              <li>Tax: WACC uses a notional 25% blended federal and state rate, so the result compares with taxed peers. If the entity is a pass-through, the forecast's entity tax rate can be left at 0.</li>
             </ul>
           </div>
         </div>
@@ -524,8 +524,8 @@
     // 1. Capital structure / allocated debt
     const supportable = h.cy.ebitda * 10 * 0.6; // 60% LTV of a 10x site value
     const excessDebt = Math.max(0, B.debt.cy - supportable);
-    recs.push({ title: 'Right-size the debt allocated to this site and refinance the expensive tranche', tags: ['Cost of capital', 'Financing'],
-      body: `Allocated debt is ${fmt$(B.debt.cy)}, which is ${fmtX(w.siteBook.debtToEV)} the site's value at 10x EBITDA. The implied interest rate is ${fmtPct(h.kdImplied)}. At 60% loan-to-value the site supports about ${fmt$(supportable)} of debt. Fund the remaining ${fmt$(excessDebt)} at the company level or with home-office equity, and judge the site on 4-wall and EBITDA results rather than on allocated interest. If the Tranche B borrowing can be refinanced 200 bp lower, site interest falls by the amount shown.`,
+    recs.push({ title: 'Right-size the debt allocated to this site and refinance the expensive debt', tags: ['Cost of capital', 'Financing'],
+      body: `Allocated debt is ${fmt$(B.debt.cy)}, which is ${fmtX(w.siteBook.debtToEV)} the site's value at 10x EBITDA. The implied interest rate is ${fmtPct(h.kdImplied)}. At 60% loan-to-value the site supports about ${fmt$(supportable)} of debt. Fund the remaining ${fmt$(excessDebt)} at the company level or with home-office equity, and judge the site on 4-wall and EBITDA results rather than on allocated interest. If the highest-cost borrowing can be refinanced 200 bp lower, site interest falls by the amount shown.`,
       impact: B.debt.cy * 0.02, impactLabel: 'interest saved per year (−200 bp)' });
     // 2. Membership growth
     const passesNow = h.cy.passes, passPer100 = (passesNow / (h.cy.cars / 12)) * 100;
@@ -556,7 +556,7 @@
   }
   function renderRecs() {
     const recs = recommendations();
-    $('#tab-recs').innerHTML = `<div class="card" style="margin-bottom:14px"><h2>Recommendations for CleanCar management</h2><p class="sub">Generated from the uploaded figures and the assumptions on the other tabs. Change an input and these update.</p></div>` +
+    $('#tab-recs').innerHTML = `<div class="card" style="margin-bottom:14px"><h2>Recommendations for management</h2><p class="sub">Generated from the uploaded figures and the assumptions on the other tabs. Change an input and these update.</p></div>` +
       recs.map((r) => `<div class="rec"><div><h3>${esc(r.title)}</h3><div>${r.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div><p>${r.body}</p></div>
         <div class="impact"><div class="amt ${r.neutral ? (r.impact < 0 ? 'neg' : '') : ''}" style="${r.neutral ? 'color:inherit' : ''}">${fmt$(r.impact)}</div><div class="lbl">${esc(r.impactLabel)}</div></div></div>`).join('') +
       `<p class="note no-print">Use Print / PDF in the header to save the whole dashboard.</p>`;

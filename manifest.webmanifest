@@ -1,7 +1,7 @@
 {
-  "name": "CleanCar Site Financial Dashboard",
-  "short_name": "CleanCar Dash",
-  "description": "Financial statement analysis for CleanCar site workbooks. Runs entirely on your device.",
+  "name": "Site Financial Dashboard",
+  "short_name": "Site Dash",
+  "description": "Financial statement analysis for car wash site workbooks. Runs entirely on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

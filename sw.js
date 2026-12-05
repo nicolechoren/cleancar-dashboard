@@ -1,6 +1,6 @@
 /* Service worker: caches the app shell so the dashboard works offline.
    It never caches or transmits uploaded workbooks: files are read in page memory only. */
-const CACHE = 'cleancar-dashboard-v1';
+const CACHE = 'site-dashboard-v2';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/model.js', 'js/extract.js', 'js/formula.js', 'js/xlsx-reader.js',

@@ -1,7 +1,7 @@
 /*
  * Small formula evaluator. When a workbook was saved without calculated values
  * (for example by a script or a tool that does not recalculate), this computes
- * the missing results in the browser. It covers the functions the CleanCar
+ * the missing results in the browser. It covers the functions the site
  * workbooks use: SUM, SUMIFS, AVERAGEIFS, COUNTIFS, IF, ABS, ROUND, MIN, MAX, IFERROR,
  * cell and range references (including other sheets), arithmetic and comparisons.
  */

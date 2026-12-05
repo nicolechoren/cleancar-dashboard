@@ -15,7 +15,7 @@
     rf: 4.96,          // 10-yr U.S. Treasury used by Damodaran's 12/1/2026 implied-ERP update
     mrp: 4.62,         // Damodaran implied ERP, 12/1/2026 (trailing-12-month, adjusted payout)
     sizePremium: 3.0,  // judgment: small, single-site private company (size / illiquidity)
-    taxRate: 25.0,     // notional: 21% federal + Idaho 5.3% net of federal benefit (pass-through LLC)
+    taxRate: 25.0,     // notional blended federal + state rate
     betaMethod: 'mean',
     weightMethod: 'comps',
     customDebtWeight: 45,
